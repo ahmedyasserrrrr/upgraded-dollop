@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Real Estate Insights</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #fff;
+    color: #0b2a4a;
+  }
+
+  .section-insights {
+    max-width: 1180px;
+    margin: 70px auto;
+    padding: 30px ;
+  }
+
+  .section-insights h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    font-size: 28px;
+    color: #0b2a4a;
+    margin-bottom: 45px;
+    text-align: left;
+  }
+
+  .insight-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+  }
+
+  .insight-card {
+    text-align: left;
+  }
+
+  .insight-card img {
+    width: 100%;
+    border-radius: 10px;
+    display: block;
+  }
+
+  .insight-card h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #0b2a4a;
+    margin-top: 16px;
+    margin-bottom: 8px;
+  }
+
+  .insight-card p {
+    font-size: 14px;
+    color: #4a4a4a;
+    line-height: 1.5;
+    max-width: 95%;
+  }
+
+  /* Responsive */
+  @media (max-width: 992px) {
+    .insight-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 26px;
+    }
+
+    .section-insights h1 {
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .insight-grid {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .section-insights {
+      text-align: center;
+      margin: 50px auto;
+    }
+
+    .section-insights h1 {
+      font-size: 22px;
+      line-height: 1.3;
+      margin-bottom: 30px;
+    }
+
+    .insight-card p {
+      max-width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+    <style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:"Tajawal",sans-serif;background:#fff;color:#000}
+
+/* ---------- Topbar ---------- */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:7px 45px;background:#fff;
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
+  transition:all 0.3s ease;
+}
+.brand img{height:90px;width:auto;display:block}
+
+/* ---------- Main Nav ---------- */
+nav.main-nav{
+  display:flex;align-items:center;gap:40px;
+  position:absolute;left:50%;transform:translateX(-50%);
+}
+nav.main-nav a{
+  color:#000;text-decoration:none;font-weight:600;font-size:16px;
+  transition:color 0.2s;position:relative;
+}
+nav.main-nav a::after{
+  content:"";position:absolute;bottom:-6px;left:0;width:0%;height:2px;
+  background:linear-gradient(90deg,#d4af37,#b28f3b);
+  transition:width 0.3s ease;
+}
+nav.main-nav a:hover{color:#b28f3b}
+nav.main-nav a:hover::after{width:100%}
+
+/* ---------- Dropdown ---------- */
+.dropdown{position:relative;display:inline-block}
+.dropbtn{
+  color:#000;text-decoration:none;font-weight:600;font-size:16px;
+  cursor:pointer;display:flex;align-items:center;gap:7px;
+}
+.dropdown-toggle-icon{font-size:13px;transition:transform 0.3s ease}
+.dropdown-content{
+  position:absolute;top:200%;left:0;min-width:220px;
+  background:#fff;box-shadow:0 8px 20px rgba(0,0,0,0.2);
+  border-radius:8px;padding:8px 0;display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transform:translateY(-10px);
+  transition:all 0.25s ease;z-index:99;
+}
+.dropdown-content a{
+  color:#000;padding:12px 18px;text-decoration:none;font-weight:500;
+  transition:background 0.2s,color 0.2s;
+}
+.dropdown-content a:hover{background:#f5f5f5;color:#b28f3b}
+.dropdown.active .dropdown-content{
+  opacity:1;visibility:visible;transform:translateY(0)
+}
+.dropdown.active .dropdown-toggle-icon{transform:rotate(180deg)}
+
+/* ---------- Right Buttons ---------- */
+.nav-icons{
+  display:flex;align-items:center;gap:18px;
+}
+.list-property-btn{
+  background:linear-gradient(90deg,#b59749,#d4af37);
+  color:#fff;padding:10px 20px;border-radius:8px;
+  text-decoration:none;font-weight:600;
+  transition:background 0.3s ease;
+}
+.list-property-btn:hover{
+  background:linear-gradient(90deg,#a8893e,#c39d2f);
+}
+
+/* ---------- Menu toggle ---------- */
+.menu-toggle{display:none;font-size:26px;color:#000;cursor:pointer}
+
+/* ---------- Mobile sidebar ---------- */
+.mobile-sidebar{
+  position:fixed;top:0;right:-100%;width:270px;height:100%;
+  background:#000;padding:30px 20px;display:flex;flex-direction:column;
+  gap:10px;transition:right 0.3s ease;z-index:100;
+}
+.mobile-sidebar.active{right:0}
+.sidebar-close{
+  align-self:flex-end;font-size:34px;cursor:pointer;color:#fff;margin-bottom:20px;
+}
+.mobile-sidebar a{
+  display:flex;align-items:center;gap:10px;padding:12px 0;
+  border-bottom:1px solid rgba(255,255,255,0.15);
+  color:#fff;text-decoration:none;font-size:18px;font-weight:600;
+  transition:color 0.2s;
+}
+.mobile-sidebar a:hover{color:#b28f3b}
+
+/* ---------- Sidebar dropdown ---------- */
+.sidebar-dropdown-content{
+  display:none;flex-direction:column;margin-left:25px;margin-top:5px;
+}
+.sidebar-dropdown-content a{
+  font-size:15px;font-weight:500;padding:8px 0;border:none;
+  color:#ccc;
+}
+.sidebar-dropdown-content a:hover{color:#fff}
+.mobile-sidebar .has-submenu.active .sidebar-dropdown-content{display:flex}
+
+/* ---------- Responsive ---------- */
+@media(max-width:760px){
+  nav.main-nav,.nav-icons{display:none}
+  .menu-toggle{display:block}
+  .topbar{padding:15px 20px}
+  .brand img{height:60px}
+}
+  </style>
+
+
+<header class="topbar">
+  <div class="brand">
+    <img src="img/Rekaz_Properties_Logo-1-removebg-preview.png" alt="Logo">
+  </div>
+
+  <nav class="main-nav">
+    <a href="/">Home</a>
+    <a href="#">Buy</a>
+    <a href="#">Rent</a>
+    <a href="#">Projects</a>
+    <a href="#">Developers</a>
+    <a href="#">Blogs</a>
+
+    <div class="dropdown">
+      <a href="#" class="dropbtn">More <i class="fa-solid fa-chevron-down dropdown-toggle-icon"></i></a>
+      <div class="dropdown-content">
+        <a href="#">About</a>
+        <a href="#">Services</a>
+        <a href="#">Contact</a>
+        <a href="#">Meet the Team</a>
+        <a href="#">Careers</a>
+        <a href="#">Our Awards</a>
+        <a href="#">Real Estate Guides</a>
+        <a href="#">Testimonials</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="nav-icons">
+    <a href="#" class="list-property-btn">List Your Property</a>
+  </div>
+
+  <div class="menu-toggle"><i class="fa fa-bars-staggered"></i></div>
+</header>
+
+<!-- ---------- Sidebar ---------- -->
+<div class="mobile-sidebar" id="mobileSidebar">
+  <div class="sidebar-close" id="sidebarClose">&times;</div>
+  <a href="#"><i class="fa-solid fa-home"></i> Home</a>
+  <a href="#"><i class="fa-solid fa-building"></i> Buy</a>
+  <a href="#"><i class="fa-solid fa-key"></i> Rent</a>
+  <a href="#"><i class="fa-solid fa-city"></i> Projects</a>
+  <a href="#"><i class="fa-solid fa-users"></i> Developers</a>
+  <a href="#"><i class="fa-solid fa-newspaper"></i> Blogs</a>
+
+  <div class="has-submenu">
+    <a href="#" id="moreToggle"><i class="fa-solid fa-ellipsis-h"></i> More</a>
+    <div class="sidebar-dropdown-content">
+      <a href="#">About</a>
+      <a href="#">Services</a>
+      <a href="#">Contact</a>
+      <a href="#">Careers</a>
+      <a href="#">Testimonials</a>
+    </div>
+  </div>
+
+  <!-- <a href="#" class="list-property-btn" style="margin-top:15px;text-align:center;">List Your Property</a> -->
+</div>
+
+<script>
+// Dropdown for desktop
+document.addEventListener("DOMContentLoaded", () => {
+  const dropdown = document.querySelector(".dropdown");
+  const toggleBtn = dropdown.querySelector(".dropbtn");
+
+  toggleBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    dropdown.classList.toggle("active");
+  });
+  document.addEventListener("click", (e) => {
+    if (!dropdown.contains(e.target)) dropdown.classList.remove("active");
+  });
+
+  // Sidebar open/close
+  const sidebar = document.getElementById("mobileSidebar");
+  const menuToggle = document.querySelector(".menu-toggle");
+  const sidebarClose = document.getElementById("sidebarClose");
+
+  menuToggle.addEventListener("click", ()=> sidebar.classList.add("active"));
+  sidebarClose.addEventListener("click", ()=> sidebar.classList.remove("active"));
+
+  // Sidebar More toggle
+  const moreToggle = document.getElementById("moreToggle");
+  const moreSection = moreToggle.parentElement;
+
+  moreToggle.addEventListener("click", (e)=>{
+    e.preventDefault();
+    moreSection.classList.toggle("active");
+  });
+});
+</script>
+ <style>
+  /* Reset */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+
+  body {
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: #ffffff;
+    color: #1f2d42;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    direction: ltr;
+  }
+
+  /* page shell */
+  .page {
+    width: 100%;
+    padding: 34px 28px; /* فقط مسافة بسيطة حول المحتوى */
+  }
+
+  /* breadcrumb */
+  .breadcrumb {
+    font-size: 13px;
+    color: #3b566f;
+    margin-left: 48px;
+    margin-bottom: 28px;
+    display: inline-block;
+    letter-spacing: 0.1px;
+  }
+  .breadcrumb a {
+    color: #31506f;
+    text-decoration: none;
+  }
+  .breadcrumb a:hover { text-decoration: underline; }
+
+  /* hero wrapper */
+  .hero {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-inner {
+    width: min(980px, 92%);
+    text-align: center;
+    padding: 40px 24px 50px; /* قللنا المساحة السفلية بشكل كبير */
+  }
+
+  /* main heading */
+  .hero h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 700;
+    font-size: 40px; /* حجم متوسط */
+    line-height: 1.1;
+    color: #0b2a4a;
+    margin: 8px 0 16px;
+    letter-spacing: -0.4px;
+    word-break: break-word;
+  }
+
+  /* subparagraph */
+  .hero p.lead {
+    max-width: 900px;
+    margin: 0 auto;
+    font-size: 16px;
+    font-weight: 300;
+    color: #6b7887;
+    line-height: 1.8;
+    padding: 0 10px;
+  }
+
+  /* Responsive tweaks */
+  @media (min-width:1200px) {
+    .hero h2 { font-size: 44px; }
+    .hero-inner { padding-top: 50px; padding-bottom: 60px; }
+  }
+
+  @media (max-width:900px) {
+    .breadcrumb { margin-left: 22px; }
+    .hero h2 { font-size: 32px; line-height: 1.15; }
+    .hero p.lead { font-size: 15px; line-height: 1.7; }
+    .hero-inner { padding-bottom: 40px; }
+  }
+
+  @media (max-width:480px) {
+    .hero h2 { font-size: 26px; }
+    .page { padding: 18px 12px; }
+    .breadcrumb { font-size: 12px; margin-left: 8px; }
+    .hero-inner { padding-bottom: 35px; }
+  }
+</style>
+
+<div class="page">
+  <div class="breadcrumb">
+    <a href="#">Home</a> &nbsp;/&nbsp; <a href="#">Real Estate Guides</a>
+  </div>
+
+  <div class="hero" role="banner" aria-label="Hero">
+    <div class="hero-inner">
+      <h2>Master The Property Market with The<br/>Best Dubai Real Estate Guides!</h2>
+      <p class="lead">
+        Gain expert insights whether you're buying, selling, or seeking the latest Dubai real estate information. Our Dubai Property Guides offer the easiest path to stay ahead in the real estate game, helping you make successful decisions effortlessly. Happy tenant, happy investor, happy homeowner – it all starts here!
+      </p>
+    </div>
+  </div>
+</div>
+<section class="section-insights">
+  <h1>Insider Real Estate Insights by Experts.</h1>
+
+  <div class="insight-grid">
+
+    <div class="insight-card">
+      <img src="img/w-67190da8b4a80.jpg" alt="Selling guide">
+      <h3>Selling guide</h3>
+      <p>Your comprehensive guide to selling Property in Dubai: Learn how to sell property in Dubai successfully</p>
+    </div>
+
+    <div class="insight-card">
+      <img src="img/w-67190da8b4a80.jpg" alt="Buying guide">
+      <h3>Buying guide</h3>
+      <p>From moving to handover: Your step-by-step Dubai property buying guide & the best areas to buy Property in Dubai</p>
+    </div>
+
+    <div class="insight-card">
+      <img src="img/w-67190da8b4a80.jpg" alt="Renting guide">
+      <h3>Renting Guide (landlords)</h3>
+      <p>Learn how to rent property & maximize your rental returns in Dubai with essential insights and leasing processes.</p>
+    </div>
+
+    <div class="insight-card">
+      <img src="img/w-67190da8b4a80.jpg" alt="Off-plan guide">
+      <h3>Off-plan guide</h3>
+      <p>Discover why the off-plan sector, from luxury apartments to family villas, is the right choice with our Dubai off-plan property guide.</p>
+    </div>
+    <div class="insight-card">
+      <img src="img/w-67190da8b4a80.jpg" alt="Off-plan guide">
+      <h3>Off-plan guide</h3>
+      <p>Discover why the off-plan sector, from luxury apartments to family villas, is the right choice with our Dubai off-plan property guide.</p>
+    </div>
+    <div class="insight-card">
+      <img src="img/w-67190da8b4a80.jpg" alt="Off-plan guide">
+      <h3>Off-plan guide</h3>
+      <p>Discover why the off-plan sector, from luxury apartments to family villas, is the right choice with our Dubai off-plan property guide.</p>
+    </div>
+    <div class="insight-card">
+      <img src="img/w-67190da8b4a80.jpg" alt="Off-plan guide">
+      <h3>Off-plan guide</h3>
+      <p>Discover why the off-plan sector, from luxury apartments to family villas, is the right choice with our Dubai off-plan property guide.</p>
+    </div>
+
+  </div>
+</section>
+
+
+<br>
+ <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@18.3.3/build/css/intlTelInput.css" />
+<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@18.3.3/build/js/intlTelInput.min.js"></script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:"Poppins",sans-serif;
+  background-color:#fff;
+  color:#1f2d42;
+}
+
+.zx_container{
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  max-width:1100px;
+  margin:60px auto;
+  gap:40px;
+}
+
+/* Left Column */
+.zx_leftbox{flex:1;padding:20px 0}
+.zx_leftbox h2{font-size:28px;color:#0b2a4a;font-weight:700;margin-bottom:15px}
+.zx_leftbox p{font-size:15px;color:#5f6b7a;line-height:1.8;margin-bottom:40px;max-width:450px}
+
+.zx_method{display:flex;align-items:center;gap:16px;margin-bottom:35px}
+.zx_icon{
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  background-color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 0 2px rgba(0,0,0,0.1);
+}
+.zx_icon i{font-size:24px}
+
+.zx_text h4{font-size:14px;color:#1f2d42;font-weight:600;margin-bottom:4px}
+.zx_text a{font-size:15px;color:#c84c30;text-decoration:none}
+.zx_text a:hover{text-decoration:underline}
+.zx_text span{font-size:15px;color:#5f6b7a}
+
+hr{border:none;border-bottom:1px solid #e3e8ef;margin:25px 0;width:100%}
+
+/* Right Column */
+.zx_formbox{
+  flex:1.2;
+  background-color:#fff;
+  border-radius:8px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.05);
+  padding:32px 36px;
+}
+
+.zx_field{margin-bottom:18px}
+.zx_field label{
+  font-size:13px;
+  font-weight:600;
+  color:#1f2d42;
+  display:block;
+  margin-bottom:6px;
+}
+
+.zx_field input,
+.zx_field select,
+.zx_field textarea{
+  width:100%;
+  padding:12px 14px;
+  border-radius:4px;
+  border:1px solid #d5dbe3;
+  font-size:14px;
+  font-family:inherit;
+  color:#1f2d42;
+  background-color:#fff;
+  transition:border-color 0.2s;
+}
+
+.zx_field input:focus,
+.zx_field select:focus,
+.zx_field textarea:focus{
+  border-color:#0b2a4a;
+  outline:none;
+}
+
+.zx_field textarea{resize:none;height:100px}
+
+.zx_btn{
+  margin-top:10px;
+  width:100%;
+  background-color:#0b2a4a;
+  color:#fff;
+  font-weight:600;
+  font-size:15px;
+  border:none;
+  padding:12px 0;
+  border-radius:6px;
+  cursor:pointer;
+  transition:background-color 0.25s ease;
+}
+.zx_btn:hover{background-color:#143d70}
+
+@media(max-width:900px){
+  .zx_container{flex-direction:column;gap:50px;padding:0 24px}
+  .zx_formbox{width:100%}
+  .zx_leftbox h2{font-size:24px}
+}
+</style>
+
+  <div class="zx_container">
+
+    <!-- LEFT -->
+    <div class="zx_leftbox">
+      <h2>Speak with our Real Estate<br>specialists today</h2>
+      <p>
+        Get in touch for tailored guidance from our expert team.
+        We’re committed to assisting you through each phase of your journey.
+      </p>
+
+      <div class="zx_method">
+        <div class="zx_icon" style="background-color:#e9f7ef;">
+          <i class="fab fa-whatsapp" style="color:#2ab745;"></i>
+        </div>
+        <div class="zx_text">
+          <h4>WhatsApp</h4>
+          <a href="#">Click to WhatsApp</a>
+        </div>
+      </div>
+
+      <hr>
+
+      <div class="zx_method">
+        <div class="zx_icon" style="background-color:#eef2f7;">
+          <i class="fa fa-phone" style="color:#0b2a4a;"></i>
+        </div>
+        <div class="zx_text">
+          <h4>Phone</h4>
+          <span>+971 4 892 5831</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="zx_formbox">
+      <form>
+        <div class="zx_field">
+          <label for="name">Name</label>
+          <input id="name" type="text" placeholder="Name">
+        </div>
+
+        <div class="zx_field">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="Email">
+        </div>
+
+        <div class="zx_field">
+          <label for="phone">Phone</label>
+          <input id="phone" class="zx_inp" type="tel" name="phone" placeholder="Contact Number" required>
+        </div>
+
+        <div class="zx_field">
+          <label for="language">Preferred Language</label>
+          <select id="language">
+            <option>English</option>
+            <option>Arabic</option>
+            <option>French</option>
+          </select>
+        </div>
+
+        <div class="zx_field">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Share any additional information"></textarea>
+        </div>
+
+        <button class="zx_btn" type="submit">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+  const phoneInput = document.querySelector("#phone");
+  window.intlTelInput(phoneInput, {
+    initialCountry: "ae",
+    preferredCountries: ['ae','eg','sa','kw','qa'],
+    showSelectedDialCode: true,
+    separateDialCode: true,
+    dropdownContainer: document.body,
+    autoPlaceholder: "polite",
+  });
+  </script>
+
+  <style>
+  .iti {
+    width: 100%;
+    margin-bottom: 18px;
+  }
+  .iti input:focus {
+    border-color: #b89247;
+  }
+  </style>
+
+   <section class="subscribe-section">
+    <div class="subscribe-wrap">
+      <div class="subscribe-text">
+        <h2>Stay in the loop</h2>
+        <p>Get to know about the latest real estate insights.</p>
+      </div>
+      <form class="subscribe-form">
+        <input type="text" placeholder="Name" required>
+        <input type="email" placeholder="Email" required>
+        <button type="submit">Subscribe</button>
+        <p class="terms">By clicking Submit, you agree to our <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a>.</p>
+      </form>
+    </div>
+  </section> 
+  <style>
+      .subscribe-section {
+      padding: 60px 25px;
+      background-color: #f8f9fb;
+    }
+
+    .subscribe-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .subscribe-text {
+      flex: 1 1 300px;
+    }
+
+    .subscribe-text h2 {
+      font-size: 26px;
+      font-weight: 700;
+      color: #0b2a4a;
+      margin-bottom: 8px;
+    }
+
+    .subscribe-text p {
+      color: #5f6b7a;
+      font-size: 15px;
+    }
+
+    .subscribe-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      flex: 1 1 400px;
+      justify-content: flex-end;
+    }
+
+    .subscribe-form input {
+      padding: 12px 14px;
+      font-size: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      flex: 1 1 160px;
+      min-width: 140px;
+      outline: none;
+      transition: border 0.2s;
+    }
+
+    .subscribe-form button {
+      background: #b28f3b;
+      border: none;
+      color: #fff;
+      padding: 12px 26px;
+      font-size: 15px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: 0.3s;
+      white-space: nowrap;
+    }
+
+    .subscribe-form button:hover {
+      background: #b28f3b;
+    }
+
+    .terms {
+      flex-basis: 100%;
+      font-size: 13px;
+      color: #7a7a7a;
+      margin-top: 8px;
+    }
+
+    .terms a {
+      color: #0056b3;
+      text-decoration: none;
+    }
+
+    .terms a:hover { text-decoration: underline; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 900px) {
+      .zx_container {
+        flex-direction: column;
+        gap: 50px;
+        padding: 0 24px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .subscribe-wrap {
+        align-items: flex-start;
+      }
+
+      .subscribe-form {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .subscribe-form input,
+      .subscribe-form button {
+        width: 100%;
+      }
+
+      .terms {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .subscribe-text h2 { font-size: 22px; }
+      .subscribe-text p { font-size: 14px; }
+    }
+  </style>
+ <footer class="rekaz-footer">
+  <div class="footer-container">
+    <!-- ✅ الجزء الأول: لوجو + وصف -->
+    <div class="footer-about">
+      <img src="img/Rekaz_Properties_Logo-1-removebg-preview.png" alt="Rekaz Logo" class="footer-logo">
+     
+    </div>
+
+    <!-- ✅ روابط سريعة -->
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="{{ route('about.index') }}">About Us</a></li>
+        <li><a href="{{ route('off-plan-project.index') }}">Projects</a></li>
+        <li><a href="{{ route('contact.index') }}">Contact</a></li>
+        <li><a href="{{ route('services.index') }}">Services</a></li>
+        <li><a href="{{ route('privacy-policy.index') }}">Privacy Policy</a></li>
+                <li><a href="{{ route('Job-Search.index') }}">job marketplace</a></li>
+
+      </ul>
+    </div>
+
+    <!-- ✅ تواصل -->
+    <div class="footer-contact">
+      <h4>Contact Us</h4>
+      <ul>
+        <li><i class="fas fa-map-marker-alt"></i> Al Nile Building no 5993- Shop no 2&3 - Muwaileh Commercial - Sharjah</li>
+        <li><i class="fas fa-envelope"></i> Info@rekaz.ae</li>
+      </ul>
+    </div>
+
+    <!-- ✅ سوشيال -->
+    <div class="footer-social">
+      <h4>Follow Us</h4>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/share/18eEpfGZPK/?mibextid=wwXIfr"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/rekaz.ae?igsh=MWE3OXRvNTUyZmk2bw%3D%3D&utm_source=qr"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@rekaz.ae?_t=ZS-901a1I9RMGb&_r=1"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ Divider Line -->
+  <div class="footer-divider"></div>
+
+  <!-- ✅ الحقوق -->
+  <div class="footer-bottom">
+    <p>©️ 2025 Rekaz Aldar Properties. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<style>
+.rekaz-footer {
+  background: linear-gradient(135deg, #000, #1a1a1a);
+  color: #eee;
+  padding: 60px 6% 20px;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ✅ خطوط ديكورية */
+.rekaz-footer::before,
+.rekaz-footer::after {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border: 2px solid rgba(245, 197, 66, 0.3);
+  border-radius: 50%;
+  top: -40px;
+  left: -40px;
+}
+.rekaz-footer::after {
+  top: auto;
+  bottom: -60px;
+  right: -60px;
+  left: auto;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* ✅ لوجو */
+.footer-logo {
+  width: 180px;
+  margin-bottom: 18px;
+}
+
+.footer-about {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-about p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #bbb;
+}
+
+.footer-links,
+.footer-contact,
+.footer-social {
+  flex: 1;
+  min-width: 200px;
+}
+
+.footer-links h4,
+.footer-contact h4,
+.footer-social h4 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #f5c542;
+  position: relative;
+}
+
+.footer-links h4::after,
+.footer-contact h4::after,
+.footer-social h4::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 40px;
+  height: 2px;
+  background: #f5c542;
+}
+
+.footer-links ul,
+.footer-contact ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links ul li,
+.footer-contact ul li {
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+.footer-links ul li a {
+  color: #bbb;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-links ul li a:hover {
+  color: #f5c542;
+}
+
+.footer-contact ul li {
+  color: #bbb;
+}
+
+.footer-contact i {
+  margin-right: 8px;
+  color: #f5c542;
+}
+
+.footer-social .social-icons a {
+  display: inline-block;
+  margin-right: 12px;
+  font-size: 18px;
+  color: #bbb;
+  transition: all 0.3s ease;
+}
+
+.footer-social .social-icons a:hover {
+  color: #f5c542;
+}
+
+/* ✅ Divider */
+.footer-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #333, transparent);
+  margin: 40px 0 20px;
+}
+
+.footer-bottom {
+  text-align: center;
+  font-size: 14px;
+  color: #777;
+}
+
+/* ✅ موبايل */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-logo {
+    margin: 0 auto 18px;
+  }
+  .footer-links h4::after,
+  .footer-contact h4::after,
+  .footer-social h4::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+</style>
+</body>
+</html>
